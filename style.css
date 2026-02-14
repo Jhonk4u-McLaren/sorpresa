@@ -1,0 +1,121 @@
+/* --- ESTILOS TOTALES --- */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #ffe4e1;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    transition: background 2s ease;
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    max-width: 500px;
+}
+
+.hidden { display: none !important; }
+
+/* Pantalla 1: Corazón */
+.heart {
+    font-size: 80px;
+    color: #ff4d6d;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom: 20px;
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* Botones Generales */
+button {
+    padding: 15px 30px;
+    font-size: 1rem;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+button:hover { transform: scale(1.05); background: #d63384; }
+
+/* Pantalla 2: Carta */
+.message-box {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+#typed-text { font-size: 1.2rem; color: #444; line-height: 1.6; font-weight: bold; }
+
+/* Pantalla 3: Ramo de Flores */
+.flower-img {
+    width: 450px; /* Tamaño grande que pediste */
+    height: 450px;
+    max-width: 85vw; /* Para que no se corte en el celular */
+    max-height: 85vw;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 10px solid white;
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.8);
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Pantalla 4: Galaxia Animada */
+.galaxy-bg { 
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%) !important; 
+}
+
+.galaxy-title { 
+    color: white; 
+    text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; 
+    font-style: italic; 
+    font-size: 2.2rem;
+}
+
+.music-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px auto;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 350px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    border-radius: 12px;
+    padding: 10px;
+    border: none;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    resize: none;
+    font-family: inherit;
+}
+
+canvas { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    pointer-events: none; 
+    z-index: 1; 
+}

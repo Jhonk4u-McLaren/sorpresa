@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita ✨</title>
+    <style>
+        /* --- ESTILOS TOTALES --- */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #ffe4e1;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Pantalla 1: Corazón */
+        .heart {
+            font-size: 80px;
+            color: #ff4d6d;
+            animation: heartbeat 1.2s infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Botones Generales */
+        button {
+            padding: 15px 30px;
+            font-size: 1rem;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); background: #d63384; }
+
+        /* Pantalla 2: Carta */
+        .message-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        #typed-text { font-size: 1.2rem; color: #444; line-height: 1.6; }
+
+        /* Pantalla 3: Ramo de Flores */
+        .flower-img {
+            width: 400px;
+            height: 400px;
+            max-width: 80vw;
+            max-height: 80vw;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Pantalla 4: Galaxia Animada */
+        .galaxy-bg { 
+            /* Fondo de nebulosa real */
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%) !important; 
+        }
+        
+        .galaxy-title { 
+            color: white; 
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d; 
+            font-style: italic; 
+            font-size: 2rem;
+        }
+        
+        .music-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .music-info { text-align: left; font-size: 0.9rem; }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 12px;
+            padding: 10px;
+            border: none;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            resize: none;
+        }
+
+        canvas { position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1; }
+
+        @media (max-width: 600px) {
+            .flower-img { width: 300px; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <audio id="bgMusic" loop>
+        <source src="D:\Program\san valentin\img\musica1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="sec1">
+            <div class="heart">❤️</div>
+            <button onclick="showSection2()">Tengo algo que decirte...</button>
+        </div>
+
+        <div id="sec2" class="hidden">
+            <div class="message-box">
+                <p id="typed-text"></p>
+                <button id="btnNext2" class="hidden" onclick="showSection3()">Mira esto... 🌸</button>
+            </div>
+        </div>
+
+        <div id="sec3" class="hidden">
+            <img src="D:\Program\san valentin\img\img1.jpg" class="flower-img" alt="Ramo">
+            <h2 style="color: #d63384;">Sé que te mereces mucho más, pero por ahora te regalo este ramo de flores</h2>
+            <button onclick="showSection4()">¿Me acompañas al espacio? ✨</button>
+        </div>
+
+        <div id="sec4" class="hidden">
+            <h2 class="galaxy-title">Eres mi universo entero</h2>
+            
+            <div class="music-card">
+                <div style="font-size: 30px;">🎵</div>
+                <div class="music-info">
+                    <strong>William Luna - Te Amaré</strong><br>
+                    <span>Especial para hoy ❤️</span>
+                </div>
+            </div>
+
+            <div class="reply-box">
+                <p style="color: white;">Si te agrada puedes escribirme algo:</p>
+                <textarea id="replyText" placeholder="Escríbele algo lindo..."></textarea>
+                <button id="sendBtn" onclick="sendReply()" style="background: #4caf50; margin-top: 10px;">Enviar con amor</button>
+                <p id="finalMsg" class="hidden" style="color: #ffb7c5; font-weight: bold;">¡Gracias por ser tú, te quiero! ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let shootingStars = [];
+        let particleColor = "#ffb7c5";
+        let isGalaxy = false;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function showSection2() {
+            document.getElementById('sec1').classList.add('hidden');
+            document.getElementById('sec2').classList.remove('hidden');
+            document.getElementById('bgMusic').play().catch(() => console.log("Click para sonar"));
+            startTypewriter();
+            createParticles(50);
+        }
+
+        function startTypewriter() {
+            const text = "Feliz San Valentín 🌷. No te escribo como amigo, te escribo como alguien que quiere intentarlo contigo. Y ojalá este sea el primero de muchos mensajes especiales entre tú y yo. Feliz 14, preciosa 💘";
+            let i = 0;
+            const target = document.getElementById('typed-text');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                } else {
+                    document.getElementById('btnNext2').classList.remove('hidden');
+                }
+            }
+            type();
+        }
+
+        function showSection3() {
+            document.getElementById('sec2').classList.add('hidden');
+            document.getElementById('sec3').classList.remove('hidden');
+        }
+
+        function showSection4() {
+            document.getElementById('sec3').classList.add('hidden');
+            document.getElementById('sec4').classList.remove('hidden');
+            document.body.classList.add('galaxy-bg');
+            isGalaxy = true;
+            particleColor = "white";
+            particles = [];
+            createParticles(150); // Más estrellas para la galaxia
+        }
+
+        function sendReply() {
+            const val = document.getElementById('replyText').value;
+            if(val.trim() !== "") {
+                document.getElementById('finalMsg').classList.remove('hidden');
+                document.getElementById('sendBtn').style.display = 'none';
+                document.getElementById('replyText').style.display = 'none';
+            }
+        }
+
+        function createParticles(n) {
+            for (let i = 0; i < n; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speed: Math.random() * 0.5 + 0.2,
+                    opacity: Math.random(),
+                    blinkSpeed: Math.random() * 0.02
+                });
+            }
+        }
+
+        function createShootingStar() {
+            if (!isGalaxy) return;
+            shootingStars.push({
+                x: Math.random() * canvas.width,
+                y: 0,
+                length: Math.random() * 80 + 30,
+                speed: Math.random() * 10 + 5,
+                opacity: 1
+            });
+        }
+
+        // Crear estrella fugaz cada cierto tiempo
+        setInterval(() => {
+            if(isGalaxy && Math.random() > 0.7) createShootingStar();
+        }, 2000);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Dibujar estrellas/pétalos normales
+            particles.forEach(p => {
+                ctx.beginPath();
+                if (isGalaxy) {
+                    // Efecto parpadeo para estrellas
+                    p.opacity += p.blinkSpeed;
+                    if (p.opacity > 1 || p.opacity < 0) p.blinkSpeed *= -1;
+                    ctx.fillStyle = `rgba(255, 255, 255, ${Math.abs(p.opacity)})`;
+                } else {
+                    ctx.fillStyle = particleColor;
+                }
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                
+                p.y += p.speed;
+                if (p.y > canvas.height) p.y = -10;
+            });
+
+            // Dibujar estrellas fugaces
+            shootingStars.forEach((s, index) => {
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(255, 255, 255, ${s.opacity})`;
+                ctx.lineWidth = 2;
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(s.x - s.length, s.y + s.length);
+                ctx.stroke();
+                
+                s.x += s.speed;
+                s.y += s.speed;
+                s.opacity -= 0.02;
+
+                if (s.opacity <= 0) shootingStars.splice(index, 1);
+            });
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
